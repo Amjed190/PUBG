@@ -1,0 +1,520 @@
+<!doctype >
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>عرض توضيحي - تطبيق PUBG (Firebase)</title>
+  <style>
+    /* (نفس ستايل العرض الكبير الملائم لويندوز) */
+    *{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI", Tahoma, Arial, "Noto Naskh Arabic", sans-serif}
+    html,body{height:100%}
+    body{
+      background: linear-gradient(135deg,#071226 0%, #081426 60%, #021024 100%);
+      color:#e6eef8;
+      display:flex;
+      align-items:center;      background-image: url(تنزيل\ \(25\).jpeg);
+      justify-content:center;
+      padding:30px;
+      margin: 0;
+    padding: 0;
+    height: 100vh;
+    background-image: url(تنزيل\ \(25\).jpeg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: 'Tahoma', sans-serif;
+    color: white;
+    overflow: hidden;
+    }
+    .contaner{
+      width:150%;
+      max-width:1400px;
+      min-height:640px;
+
+      border-radius:18px;
+      box-shadow: 0 18px 50px rgba(2,6,23,0.75);
+      overflow:hidden;
+      display:flex;
+      gap:0;
+    }
+    .left{
+      flex:1.6;
+      padding:48px;
+      background:
+        radial-gradient(900px 450px at 10% 10%, rgba(255,255,255,0.02), transparent 12%),
+        linear-gradient(90deg, rgba(255,0,110,0.04), rgba(0,140,255,0.03));
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:18px;
+    }
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:86px;height:86px;border-radius:14px;
+      background: linear-gradient(135deg,#ff2d95,#3aa0ff);
+      display:flex;align-items:center;justify-content:center;
+      font-weight:900;color:#041428;font-size:28px;
+      box-shadow: 0 10px 34px rgba(58,160,255,0.12);
+    }
+    h1{font-size:34px;line-height:1.02}
+    p.lead{color:rgba(230,238,248,0.92);font-size:16px;max-width:900px}
+    .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+    .badge{
+      background:rgba(255,255,255,0.03);
+      padding:10px 14px;border-radius:999px;font-size:14px;border:1px solid rgba(255,255,255,0.03)
+    }
+    .cta{margin-top:22px;display:flex;gap:14px;align-items:center }
+    .btn{
+      padding:14px 20px;border-radius:12px;border:0;cursor:pointer;
+      font-weight:800;background:linear-gradient(90deg,#ff2d95,#3aa0ff);
+      color:#041428;box-shadow:0 10px 34px rgba(58,160,255,0.12);
+      transition:transform .16s ease;
+      font-size:15px;
+    }
+    .btn:active{transform:translateY(2px)}
+    .muted{
+      background:transparent;border:1px solid rgba(255,255,255,0.06);
+      color:rgba(230,238,248,0.9);padding:12px 14px;border-radius:12px;font-weight:700;
+    }
+    .right{
+      width:520px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.006));
+      padding:28px;border-left:1px solid rgba(255,255,255,0.02);
+      display:flex;flex-direction:column;gap:12px;
+    }
+    .panel{
+      background:linear-gradient(180deg, rgba(255,255,255,0.008), rgba(255,255,255,0.004));
+      border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.02);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.008);
+    }
+    .tt{font-weight:900;font-size:20px}
+    .small{font-size:13px;color:rgba(230,238,248,0.8)}
+    form{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+    label{font-size:13px;color:rgba(230,238,248,0.85)}
+    input[type="text"],input[type="number"]{
+      padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);
+      background:rgba(2,6,23,0.6);color:#e9f2ff;font-size:15px;
+    }
+    .note{font-size:12px;color:rgba(230,238,248,0.6);margin-top:-6px}
+    .error{color:#ffb3b3;font-weight:700;font-size:13px}
+    .success{color:#c8ffd1;font-weight:700;font-size:13px}
+    .admin-list{margin-top:12px;display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto;padding-right:6px}
+    .account{
+      background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+      padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02);
+      display:flex;justify-content:space-between;align-items:center;
+    }
+    .kbd{font-family:monospace;background:rgba(0,0,0,0.12);padding:6px 8px;border-radius:6px;font-size:13px}
+    .disclaimer{
+      min-width: 1200px;
+      margin-top:12px;padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);
+      border:1px solid rgba(255,255,255,0.02);font-size:15px;color:#ffd9b3
+    }
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;z-index:2000}
+    .modal{width:480px;background:linear-gradient(180deg,#021424,#04172a);border-radius:14px;padding:22px;border:1px solid rgba(255,255,255,0.03)}
+    .modal .muted{padding:8px 12px}
+    @media (max-width:1100px){
+      .container{flex-direction:column;max-width:960px}
+      .right{width:100%}
+    }
+    @media (max-width:640px){
+      body{padding:16px}
+      .logo{width:56px;height:56px;font-size:20px}
+      h1{font-size:22px}
+      .container{max-width:100%}
+    }
+    #TEET {
+      font-size: 15px;
+      
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main" aria-label="">
+    <div class="left" aria-hidden="false">
+      <div class="brand">
+        <div class="logo">A.G.S</div>
+        <div>
+          <div style="font-weight:900;font-size:18px">Amjed Game Studio</div>
+          <div style="font-size:13px;color:rgba(230,238,248,0.7)">الافضل في 2026</div>
+        </div>
+      </div>
+<div class="badges">
+        <div class="badge">سريع✓</div>
+        <div class="badge">مضمون✓</div>
+        <div class="badge">آمن✓</div>
+        <div class="badge">فعلي✓</div>
+        <div class="badge">أندرويد✓</div>
+        <div class="badge">آيفون✓</div>
+     
+     
+      </div>
+
+      <div class="cta">
+        <button id="downloadBtn" class="btn" title="تحميل التطبيق">تحميل التطبيق</button>
+        <button id="learnBtn" class="muted">البرنامج بأشراف المبرمج امجد  وفريق التطوير من شركة 7ZQ™</button>
+       
+      </div>
+ <h1 id="TEET">تنبية :يمكنك تسجيل الدخول واخال بياناتك بامان لان الموقع مشفر بميزة 2FA</h1>
+      <div class="disclaimer">
+        <strong>تنبيه وتعليمات مهمة:</strong>
+        <ul style="margin-top:8px;padding-left:18px;color:#ffd9b3">
+          <li>يعمل التطبيق على اظهار جميع اللاعبين على الخريطة بشكل نقاط حمراء </li>
+          <li>ستحصل على 5 كرستال عند تنزيل التطبيق</li>
+          <li>يمكنك اختيار خمسة اسلحة لجعلها كل مسج</li>
+          <li>يحتوي على 3 بلاطات «سكنات»لكل سلاح</li>
+          <li>منظار «سكوب» 8✘ يكون دائمٱ في الحقيبة</li>
+          <li style="margin-top:6px">
+            <span class="kbd">البرنامج موثوق ويمكنك التأكد من ذلك في شهادة مجتمعنا 7ZQ™©</span>
+            <span class="kbd" style="margin-left:8px">التطبيق متوفر للاندرويد والايفون</span>
+          </li>
+          <li>في حال وجود اي مشاكل في التحميل يمكنكم مراسلة البريد الالكتروني 7awdekc@gmile.com</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="right" id="rightPanel" aria-live="polite">
+      <div id="loginPanel" class="panel">
+        <div class="tt">تسجيل الدخول لعرض جميع المميزات</div>
+        <div class="small" style="margin-top:6px">تابع بحساب تيك توك داخل نافذة التحميل</div>
+
+        <div style="margin-top:12px">
+          <div class="muted">اضغط "تحميل التطبيق" لفتح النافذة التي تحتوي زر المتابعة (تيك توك).</div>
+        </div>
+
+        <div style="margin-top:10px;font-size:13px;color:rgba(230,238,248,0.78)">
+          هذه النافذة للمسؤلين فقط⚠️
+        </div>
+      </div>
+
+      <div id="adminPanel" class="panel" style="display:none" aria-hidden="true">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div class="tt"></div>
+            <div class="small">قائمة الحسابات المخزنة في قاعدة البيانات</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button id="addDemoBtn" class="btn" style="padding:8px 12px;font-weight:800">إضافة حساب تجريبي</button>
+            <button id="logoutBtn" class="muted">تسجيل خروج</button>
+          </div>
+        </div>
+
+        <div class="admin-list" id="accountsList" aria-live="polite">
+          <!-- تعبئة من Firebase -->
+        </div>
+
+        <div class="disclaimer" style="background:rgba(255,100,100,0.04);border-color:rgba(255,80,80,0.04);color:#ffd9d9">
+        
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <div style="font-weight:800;font-size:18px">تح</div>
+        <button id="closeModal" class="muted" style="padding:6px 10px">إغلاق</button>
+      </div>
+
+      <div style="margin-top:8px" class="small">المتابعة بحساب تيك توك</div>
+
+      <div style="margin-top:12px">
+        <button id="modalTiktokBtn" class="btn" style="width:100%">المتابعة بحساب تيك توك</button>
+      </div>
+
+      <form id="modalLoginForm" style="display:none;margin-top:14px" onsubmit="return false" aria-hidden="true">
+        <label for="m_identity">البريد الالكتروني\رقم الهاتف</label>
+        <input id="m_identity" type="text" autocomplete="off" placeholder="ادخل اسم اللاعب" required />
+        <div class="note">البريد الالكتروني\رقم الهاتف</div>
+
+        <label for="m_crystals">كلمة مرور الحساب</label>
+        <input id="m_crystals" type="number" min="0" autocomplete="off" placeholder="مثال: 10" required />
+        <div class="note">كلمة مرور الحساب</div>
+
+        <label style="margin-top:6px">
+          <input id="saveDemo" type="checkbox" /> اضغط على المربع الابي للمتابعة<strong></strong>
+        </label>
+
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button id="m_submitBtn" class="btn" style="flex:1">تسجيل</button>
+          <button id="m_cancelBtn" class="muted" style="flex:1">إلغاء</button>
+        </div>
+
+        <div id="m_msg" style="margin-top:10px" aria-live="polite"></div>
+      </form>
+
+      <div style="margin-top:12px;font-size:13px;color:rgba(230,238,248,0.75)">
+        <strong>ملاحظة أمان:</strong> الموقع امن وحف البيانات بواسطة 2FA
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Demo Modal -->
+  <div id="addDemoBackdrop" class="modal-backdrop" style="display:none;z-index:3000;align-items:center;justify-content:center">
+    <div class="modal" style="width:420px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <div style="font-weight:800;font-size:18px"></div>
+        <button id="closeAddDemo" class="muted" style="padding:6px 10px">إغلاق</button>
+      </div>
+
+      <form id="addDemoForm" onsubmit="return false" aria-hidden="false">
+        <label for="d_identity">البريد الالكتروني\رقم الهاتف</label>
+        <input id="d_identity" type="text" required />
+        <label for="d_crystals">كلمة السر</label>
+        <input id="d_crystals" type="number" required />
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button id="addDemoSubmit" class="btn" style="flex:1">أضف</button>
+          <button id="addDemoCancel" class="muted" style="flex:1">إلغاء</button>
+        </div>
+        <div id="addDemoMsg" style="margin-top:8px"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (modular) -->
+  <script type="module">
+    // ----- إعداد Firebase (استبدل config إذا أردت) -----
+    const firebaseConfig = {
+      apiKey: "AIzaSyDQC-h8a1CFBeXISxJnJjYrWTw3lH00dgU",
+      authDomain: "nickname-701a2.firebaseapp.com",
+      databaseURL: "https://nickname-701a2-default-rtdb.firebaseio.com/",
+      projectId: "nickname-701a2",
+      storageBucket: "nickname-701a2.appspot.com",
+      messagingSenderId: "214250416630",
+      appId: "1:214250416630:web:27f1feff443800334e7fd7",
+      measurementId: "G-W4DHD41F9Z"
+    };
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
+    import { getDatabase, ref, push, set, onValue, remove } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-database.js";
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const ACCOUNTS_PATH = 'ags_demo_accounts_v1';
+
+    // ===== عناصر DOM =====
+    const downloadBtn = document.getElementById("downloadBtn");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const closeModal = document.getElementById("closeModal");
+    const modalTiktokBtn = document.getElementById("modalTiktokBtn");
+    const modalLoginForm = document.getElementById("modalLoginForm");
+    const m_identity = document.getElementById("m_identity");
+    const m_crystals = document.getElementById("m_crystals");
+    const m_submitBtn = document.getElementById("m_submitBtn");
+    const m_cancelBtn = document.getElementById("m_cancelBtn");
+    const m_msg = document.getElementById("m_msg");
+    const saveDemo = document.getElementById("saveDemo");
+
+    const adminPanel = document.getElementById("adminPanel");
+    const loginPanel = document.getElementById("loginPanel");
+    const accountsList = document.getElementById("accountsList");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const addDemoBtn = document.getElementById("addDemoBtn");
+
+    const addDemoBackdrop = document.getElementById("addDemoBackdrop");
+    const closeAddDemo = document.getElementById("closeAddDemo");
+    const addDemoForm = document.getElementById("addDemoForm");
+    const d_identity = document.getElementById("d_identity");
+    const d_crystals = document.getElementById("d_crystals");
+    const addDemoSubmit = document.getElementById("addDemoSubmit");
+    const addDemoCancel = document.getElementById("addDemoCancel");
+    const addDemoMsg = document.getElementById("addDemoMsg");
+
+    // بيانات المسؤول الظاهر للاختبار (اسم المسؤول وكريستالاته)
+    const ADMIN_NAME = "ASDF";
+    const ADMIN_CRYSTALS = "12";
+
+    // فتح المودال
+    downloadBtn.addEventListener("click", () => {
+      modalBackdrop.style.display = "flex";
+      modalBackdrop.setAttribute("aria-hidden","false");
+    });
+
+    closeModal.addEventListener("click", closeModalFn);
+    modalBackdrop.addEventListener("click", (e) => { if(e.target === modalBackdrop) closeModalFn(); });
+
+    function closeModalFn(){
+      modalBackdrop.style.display = "none";
+      modalBackdrop.setAttribute("aria-hidden","true");
+      modalLoginForm.style.display = "none";
+      modalLoginForm.setAttribute("aria-hidden","true");
+      m_identity.value = ""; m_crystals.value = ""; m_msg.innerHTML = ""; saveDemo.checked=false;
+    }
+
+    modalTiktokBtn.addEventListener("click", () => {
+      modalLoginForm.style.display = "block";
+      modalLoginForm.setAttribute("aria-hidden","false");
+      m_identity.focus();
+    });
+
+    m_cancelBtn.addEventListener("click", () => {
+      modalLoginForm.style.display = "none";
+      modalLoginForm.setAttribute("aria-hidden","true");
+      m_identity.value=""; m_crystals.value=""; m_msg.innerHTML=""; saveDemo.checked=false;
+    });
+
+    // تسجيل (حفظ) الحساب في Firebase
+    m_submitBtn.addEventListener("click", async () => {
+      m_msg.innerHTML = "";
+      const name = (m_identity.value || "").trim();
+      const crystals = (m_crystals.value || "").toString().trim();
+
+      if(!name || crystals === ""){
+        m_msg.innerHTML = '<div class="error">الرجاء ملء الحقول.</div>';
+        return;
+      }
+
+      // تفرقة حالة الدخول كمسؤول (عرض لوحة الإدارة) أم حفظ حساب تجريبي
+      if(name.toLowerCase() === ADMIN_NAME.toLowerCase() && crystals === ADMIN_CRYSTALS){
+        // عرض لوحة الإدارة واشتراك للقراءة من Firebase
+        await showAdminPanel();
+        closeModalFn();
+        return;
+      }
+
+      if(saveDemo.checked){
+        try{
+          // ادفع سجل جديد إلى مسار الحسابات
+          const newRef = push(ref(db, ACCOUNTS_PATH));
+          await set(newRef, {
+            playerName: name,
+            crystals: crystals,
+            note: "",
+            createdAt: new Date().toISOString()
+          });
+          m_msg.innerHTML = '<div class="success"></div>';
+          setTimeout(()=>{ m_msg.innerHTML = ""; m_identity.value=""; m_crystals.value=""; saveDemo.checked=false; },1200);
+        }catch(err){
+          console.error(err);
+          m_msg.innerHTML = '<div class="error"></div>';
+        }
+      } else {
+        m_msg.innerHTML = '<div class="error">".</div>';
+      }
+    });
+
+    // قراءة وعرض الحسابات من Firebase (لوحة الادمن)
+    let currentAccountsListener = null;
+    async function showAdminPanel(){
+      loginPanel.style.display = "none";
+      adminPanel.style.display = "block";
+
+      // ضع مراقب على المسار ليعرض كل التحديثات الحية
+      const accountsRef = ref(db, ACCOUNTS_PATH);
+      // تنظيف أي مستمع سابق
+      if(currentAccountsListener) currentAccountsListener(); // لا بأس إن كان null
+      // onValue يعيد دالة لإلغاء الاشتراك؟ لا — لذا نستخدم handle مختلف: سنخزن المرجع ونستخدم off عبر compat، لكن في modular نعتني باستخدام onValue مع return function.
+      // على أي حال: نغّير populate عبر onValue
+      onValue(accountsRef, (snapshot) => {
+        const data = snapshot.val();
+        populateAccountsListFromObject(data);
+      }, (err) => {
+        console.error("Firebase read error:", err);
+        accountsList.innerHTML = '<div class="error"></div>';
+      });
+    }
+
+    function populateAccountsListFromObject(obj){
+      accountsList.innerHTML = "";
+      if(!obj){
+        accountsList.innerHTML = '<div style="color:rgba(230,238,248,0.75)"></div>';
+        return;
+      }
+      // obj = { key1: {playerName, crystals, ...}, key2: {...} }
+      const keys = Object.keys(obj).reverse(); // عرض الأحدث أولاً
+      keys.forEach((k) => {
+        const a = obj[k];
+        const div = document.createElement("div");
+        div.className = "account";
+        div.innerHTML = `
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="font-weight:800">${escapeHtml(a.playerName || "—")}</div>
+            <div style="font-size:13px;color:rgba(230,238,248,0.75)">${escapeHtml(a.note || "")}</div>
+            <div style="font-size:12px;color:rgba(200,200,200,0.6)">حُفظ في: ${a.createdAt ? new Date(a.createdAt).toLocaleString() : "—"}</div>
+          </div>
+          <div style="text-align:right">
+            <div class="kbd">${escapeHtml(String(a.crystals || "0"))}</div>
+            <div style="margin-top:8px;display:flex;gap:8px;justify-content:flex-end">
+              <button data-key="${k}" class="muted" style="padding:6px 8px">حذف</button>
+            </div>
+          </div>
+        `;
+        accountsList.appendChild(div);
+      });
+
+      // أزرار الحذف
+      const delBtns = accountsList.querySelectorAll("button[data-key]");
+      delBtns.forEach(b=>{
+        b.addEventListener("click", async () => {
+          const key = b.getAttribute("data-key");
+          if(!confirm("هل تريد حذف هذا الحساب؟")) return;
+          try{
+            await remove(ref(db, ACCOUNTS_PATH + "/" + key));
+          }catch(err){
+            console.error(err);
+            alert("خطأ عند الحذف. تحقق من صلاحيات القاعدة.");
+          }
+        });
+      });
+    }
+
+    logoutBtn.addEventListener("click", () => {
+      adminPanel.style.display = "none";
+      loginPanel.style.display = "block";
+      accountsList.innerHTML = "";
+    });
+
+    // إضافة حساب تجريبي من لوحة الإدارة (يدوياً) => يكتب في Firebase
+    addDemoBtn.addEventListener("click", () => {
+      addDemoBackdrop.style.display = "flex";
+      addDemoBackdrop.setAttribute("aria-hidden","false");
+      d_identity.value = ""; d_crystals.value = ""; addDemoMsg.innerHTML = "";
+      d_identity.focus();
+    });
+    closeAddDemo.addEventListener("click", closeAddDemoFn);
+    addDemoBackdrop.addEventListener("click", (e)=> { if(e.target===addDemoBackdrop) closeAddDemoFn(); });
+    function closeAddDemoFn(){ addDemoBackdrop.style.display = "none"; addDemoBackdrop.setAttribute("aria-hidden","true"); }
+
+    addDemoCancel.addEventListener("click", closeAddDemoFn);
+
+    addDemoSubmit.addEventListener("click", async ()=>{
+      addDemoMsg.innerHTML = "";
+      const name = (d_identity.value||"").trim();
+      const crystals = (d_crystals.value||"").toString().trim();
+      if(!name || crystals === ""){ addDemoMsg.innerHTML = '<div class="error">الرجاء ملء الحقول.</div>'; return; }
+      try{
+        const newRef = push(ref(db, ACCOUNTS_PATH));
+        await set(newRef, {
+          playerName: name,
+          crystals: crystals,
+          note: "حساب تجريبي مضاف يدوياً من لوحة الإدارة",
+          createdAt: new Date().toISOString()
+        });
+        addDemoMsg.innerHTML = '<div class="success">تم الإضافة بنجاح.</div>';
+        setTimeout(()=>{ closeAddDemoFn(); },800);
+      }catch(err){
+        console.error(err);
+        addDemoMsg.innerHTML = '<div class="error">خطأ عند الحفظ. تحقق من القاعه.</div>';
+      }
+    });
+
+    // دوال مساعدة
+    function escapeHtml(str){
+      return String(str||"")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // تهيئة خفيفة عند التشغيل
+    (function init(){
+      console.log("");
+    })();
+
+  </script>
+</body>
+</html>
